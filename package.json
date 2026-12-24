@@ -1,7 +1,7 @@
 {
   "name": "overthink",
   "version": "0.1.0",
-  "description": "Reasoning-Effort Pareto Meter & Router Config Generator. Measure the Overthinking Tax across reasoning effort levels and export a drop-in routing config.",
+  "description": "Measure your Overthinking Tax — Reasoning-Effort Pareto Meter & Router Config Generator for OpenAI, Anthropic, and Gemini. Zero dependencies.",
   "type": "module",
   "bin": {
     "overthink": "./bin/overthink.mjs"
@@ -22,6 +22,14 @@
     "README.md",
     "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kashavpiya/overthink.git"
+  },
+  "homepage": "https://github.com/kashavpiya/overthink#readme",
+  "bugs": {
+    "url": "https://github.com/kashavpiya/overthink/issues"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -33,14 +41,19 @@
   "keywords": [
     "llm",
     "reasoning",
+    "reasoning-effort",
+    "thinking-tokens",
     "pareto",
-    "benchmark",
-    "routing",
+    "llm-routing",
     "cost-optimization",
+    "benchmark",
+    "token-cost",
+    "ai-agents",
     "openai",
     "anthropic",
     "gemini",
-    "cli"
+    "cli",
+    "zero-dependencies"
   ],
   "author": "Kashav Piya",
   "license": "MIT"

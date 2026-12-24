@@ -2,58 +2,78 @@
 
 **Measure your Overthinking Tax.** Zero-dependency Reasoning-Effort Pareto Meter & Router Config Generator for Node 20+.
 
-Most teams set reasoning effort to `high` or `max` everywhere—burning 60–90% of their token budget on classification, extraction, and routine edits that plateau at `none` or `low`.
+[![CI](https://github.com/kashavpiya/overthink/actions/workflows/ci.yml/badge.svg)](https://github.com/kashavpiya/overthink/actions/workflows/ci.yml)
+[![Node 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Most teams leave reasoning effort on `high` or `max` everywhere — burning **60–90% of their output token bill** on classification, extraction, and routine edits that plateau at `none` or `low`.
 
 `overthink` runs or replays prompts across reasoning effort levels (`none`, `low`, `medium`, `high`, `max`), plots the quality-vs-cost **Pareto frontier**, calculates your exact **Overthinking Tax**, and exports a drop-in routing config (`router.json` + `AGENTS.routing.md`).
 
-- **Zero runtime dependencies** (pure Node 20+ ESM)
-- **Instant demo mode** with no API key required
-- **Replay mode** for your own JSONL eval logs
-- **Live mode** for OpenAI (`reasoning_effort`), Anthropic (`thinking.budget_tokens`), and Gemini (`thinkingConfig.thinkingBudget`)
-- **Shareable dark-theme SVG Pareto chart** + **self-contained interactive HTML dashboard**
-- **Drop-in agent policy** (`router.json` + `AGENTS.routing.md`)
-
 ![overthink demo Pareto chart](examples/demo-pareto.svg)
+
+---
+
+## Real Live Test: `gemini-3.5-flash-lite`
+
+On a live 16-call sweep across classification, JSON extraction, code editing, and reasoning prompts, `gemini-3.5-flash-lite` hit **100% accuracy at every level** — while thinking tokens scaled dramatically:
+
+| Effort | Gemini 3+ `thinkingLevel` | Avg Thinking Tokens | Quality | Latency |
+| --- | --- | ---: | ---: | ---: |
+| `none` | `minimal` | **0** | 100.0% | 2312ms |
+| `low` | `low` | **73** | 100.0% | 1455ms |
+| `medium` | `medium` | **131** | 100.0% | 1944ms |
+| `high` | `high` | **249** | 100.0% | 1794ms |
+
+If your prompts don't need extra reasoning depth, you're paying for 249 thinking tokens where 0–73 produce the same answer.
+
+---
+
+## Features
+
+- **Zero runtime dependencies** — pure Node 20+ ESM, no SDKs required
+- **Instant demo mode** — generate a shareable Pareto chart with zero API key
+- **Replay mode** — analyze and re-score your own JSONL eval logs
+- **Live multi-provider mode** — OpenAI (`reasoning_effort`), Anthropic (`thinking.budget_tokens`), Gemini 2.x (`thinkingBudget`), and Gemini 3+ (`thinkingLevel`)
+- **Shareable dark-theme SVG Pareto chart** (`--svg`) + **interactive HTML dashboard** (`--html`)
+- **Drop-in routing policy** (`--emit-router`) — outputs `router.json` + `AGENTS.routing.md`
+- **Agent-ready** companion [`SKILL.md`](SKILL.md)
 
 ## Quickstart
 
-```bash
-# Instant demo — terminal Pareto table + Overthinking Tax banner
-npx overthink --demo
+### 1. Instant demo (zero API key)
 
-# Export SVG chart, interactive HTML report, and routing config
+```bash
+git clone https://github.com/kashavpiya/overthink.git
+cd overthink
 node bin/overthink.mjs --demo \
   --svg examples/demo-pareto.svg \
   --html examples/demo-report.html \
   --emit-router examples/router
 ```
 
-## Modes
+Runs a reproducible multi-model dataset (`gpt-5-mini`, `claude-sonnet-4-5`, `gemini-2.5-flash`) across `classification`, `extraction`, `code-edit`, and `hard-reasoning` categories — surfacing a **59.4% Overthinking Tax**.
 
-### 1. Demo (zero API key)
-Runs a reproducible multi-model dataset (`gpt-5-mini`, `claude-sonnet-4-5`, `gemini-2.5-flash`) across `classification`, `extraction`, `code-edit`, and `hard-reasoning` categories.
-
-```bash
-node bin/overthink.mjs --demo
-```
-
-### 2. Replay (your own JSONL logs)
-Re-score or aggregate an existing JSONL file. Records can include pre-computed `score`/`pass` or raw `output` + `evaluator`.
+### 2. Replay your own JSONL logs
 
 ```bash
 node bin/overthink.mjs --mode replay --input examples/sample-runs.jsonl --tolerance 0.02
 ```
 
-### 3. Live (native `fetch`, no SDKs)
-Runs a JSONL prompt suite across models and effort levels using environment API keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` or `GOOGLE_API_KEY`).
+Records can include pre-computed `score`/`pass` or raw `output` + a deterministic `evaluator`.
+
+### 3. Live sweep (OpenAI, Anthropic, Gemini)
 
 ```bash
-OPENAI_API_KEY=... node bin/overthink.mjs \
+export GEMINI_API_KEY="..."   # or OPENAI_API_KEY / ANTHROPIC_API_KEY
+node bin/overthink.mjs \
   --mode live \
   --prompts examples/prompts.jsonl \
-  --models gpt-5-mini \
+  --models gemini-3.5-flash-lite \
   --efforts none,low,medium,high \
   --svg pareto.svg \
+  --html report.html \
   --emit-router ./routing
 ```
 
@@ -82,7 +102,7 @@ Used in both `replay` and `live` modes (`src/evaluators.mjs`):
 
 - `exact` — trimmed string equality (case-insensitive by default)
 - `contains` — checks one or more required substrings (fractional score)
-- `regex` — safe regular expression check (rejects oversized or nested-quantifier patterns)
+- `regex` — safe regular expression check (length-limited, rejects nested-quantifier ReDoS patterns)
 - `json_valid` — strips optional markdown fences and validates JSON
 - `json_keys` — validates JSON object and checks required keys (supports dot-paths, fractional score)
 
@@ -93,13 +113,23 @@ Passing `--emit-router <dir>` writes two files:
 - `router.json` — structured routing table (`schema: "overthink/router/v1"`) with per-category recommended model/effort, expected quality, average cost, and savings vs. max effort.
 - `AGENTS.routing.md` — concise policy snippet ready to drop into your repository or agent instructions.
 
-## Development
+## Security Design
+
+- **Zero dependencies** — no third-party runtime supply chain.
+- **No shell execution** — zero `exec` / `execSync` / `eval` calls anywhere.
+- **XSS-safe SVG & HTML** — all dynamic text is XML/HTML-escaped; embedded `<script>` JSON escapes `<`, `>`, `&`, `\u2028`, `\u2029`.
+- **ReDoS-guarded regex evaluator** — enforces pattern length caps, flag validation, and rejects nested quantifiers.
+- **Header-based auth** — API keys are sent via HTTP headers (`Authorization` / `x-api-key` / `x-goog-api-key`), never in query URLs.
+
+## Contributing & Development
 
 ```bash
 npm test
 npm run build:examples
 ```
 
+PRs welcome for additional provider adapters, updated model pricing tables, and real-world Pareto sweep benchmarks.
+
 ## License
 
-MIT © [Kashav Piya](LICENSE)
+MIT © 2026 [Kashav Piya](LICENSE)
