@@ -55,7 +55,8 @@ function makeAnsi(enabled) {
 
 function padRight(str, len) {
   const s = String(str);
-  return s.length >= len ? s : s + ' '.repeat(len - s.length);
+  if (s.length >= len) return len > 2 ? s.slice(0, len - 2) + '… ' : s;
+  return s + ' '.repeat(len - s.length);
 }
 
 function padLeft(str, len) {

@@ -22,6 +22,9 @@ export const DEFAULT_PRICING_PER_1M = Object.freeze({
   'claude-haiku-4-5': { input: 1.0, output: 5.0 },
   'gemini-2.5-flash': { input: 0.3, output: 2.5 },
   'gemini-2.5-pro': { input: 1.25, output: 10.0 },
+  'gemini-3.1-flash-lite': { input: 0.1, output: 0.4 },
+  'gemini-3.5-flash-lite': { input: 0.15, output: 0.6 },
+  'gemini-3.5-flash': { input: 0.3, output: 2.5 },
 });
 
 /**
@@ -392,27 +395,38 @@ async function callAnthropic({ model, prompt, effort, apiKey }) {
   };
 }
 
+const GEMINI_THINKING_LEVEL = {
+  none: 'minimal',
+  low: 'low',
+  medium: 'medium',
+  high: 'high',
+  max: 'high',
+};
+
 /**
- * Call Gemini generateContent API with `thinkingConfig.thinkingBudget`.
+ * Call Gemini generateContent API using `thinkingLevel` (Gemini 3+)
+ * or `thinkingBudget` (Gemini 2.x).
  */
 async function callGemini({ model, prompt, effort, apiKey }) {
-  const budget = GEMINI_BUDGET[effort] ?? 4096;
+  const isGemini3Plus = /^gemini-3/i.test(model);
+  const thinkingConfig = isGemini3Plus
+    ? { thinkingLevel: GEMINI_THINKING_LEVEL[effort] ?? 'medium' }
+    : { thinkingBudget: GEMINI_BUDGET[effort] ?? 4096 };
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  )}:generateContent`;
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      thinkingConfig: {
-        thinkingBudget: budget,
-      },
-    },
+    generationConfig: { thinkingConfig },
   };
 
   const start = Date.now();
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
     body: JSON.stringify(body),
   });
   const latencyMs = Date.now() - start;
