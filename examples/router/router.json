@@ -1,0 +1,156 @@
+{
+  "schema": "overthink/router/v1",
+  "generatedAt": "2026-12-24T02:27:57.072Z",
+  "source": "demo",
+  "tolerance": 0.02,
+  "overthinkingTaxPct": 59.4,
+  "savingsPer1kCallsUsd": 34.95,
+  "defaultEffort": "high",
+  "defaultModel": "claude-sonnet-4-5",
+  "rules": {
+    "classification": {
+      "recommendedModel": "gpt-5-mini",
+      "recommendedEffort": "none",
+      "expectedScore": 0.95,
+      "avgCostUsd": 0.000092,
+      "avgThinkingTokens": 0,
+      "avgLatencyMs": 355,
+      "overthinkingTaxPct": 98.94,
+      "qualityDeltaVsMax": 0,
+      "byModel": {
+        "claude-sonnet-4-5": {
+          "effort": "none",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.000928,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.087611,
+          "savingsPct": 98.94
+        },
+        "gemini-2.5-flash": {
+          "effort": "none",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.000111,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.011351,
+          "savingsPct": 99.02
+        },
+        "gpt-5-mini": {
+          "effort": "none",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.000092,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.00806,
+          "savingsPct": 98.86
+        }
+      }
+    },
+    "code-edit": {
+      "recommendedModel": "claude-sonnet-4-5",
+      "recommendedEffort": "medium",
+      "expectedScore": 0.95,
+      "avgCostUsd": 0.027553,
+      "avgThinkingTokens": 1317,
+      "avgLatencyMs": 1782,
+      "overthinkingTaxPct": 82.88,
+      "qualityDeltaVsMax": 0,
+      "byModel": {
+        "claude-sonnet-4-5": {
+          "effort": "medium",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.027553,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.160763,
+          "savingsPct": 82.86
+        },
+        "gemini-2.5-flash": {
+          "effort": "medium",
+          "expectedScore": 0.9,
+          "avgCostUsd": 0.003597,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.02108,
+          "savingsPct": 82.94
+        },
+        "gpt-5-mini": {
+          "effort": "medium",
+          "expectedScore": 0.9,
+          "avgCostUsd": 0.002584,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.01518,
+          "savingsPct": 82.98
+        }
+      }
+    },
+    "extraction": {
+      "recommendedModel": "gpt-5-mini",
+      "recommendedEffort": "low",
+      "expectedScore": 0.95,
+      "avgCostUsd": 0.000679,
+      "avgThinkingTokens": 178,
+      "avgLatencyMs": 489,
+      "overthinkingTaxPct": 93.98,
+      "qualityDeltaVsMax": 0,
+      "byModel": {
+        "claude-sonnet-4-5": {
+          "effort": "low",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.00705,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.117811,
+          "savingsPct": 94.02
+        },
+        "gemini-2.5-flash": {
+          "effort": "low",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.00093,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.015175,
+          "savingsPct": 93.87
+        },
+        "gpt-5-mini": {
+          "effort": "low",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.000679,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.01076,
+          "savingsPct": 93.69
+        }
+      }
+    },
+    "hard-reasoning": {
+      "recommendedModel": "claude-sonnet-4-5",
+      "recommendedEffort": "max",
+      "expectedScore": 0.95,
+      "avgCostUsd": 0.211115,
+      "avgThinkingTokens": 13616,
+      "avgLatencyMs": 13458,
+      "overthinkingTaxPct": 5.87,
+      "qualityDeltaVsMax": 0,
+      "byModel": {
+        "claude-sonnet-4-5": {
+          "effort": "max",
+          "expectedScore": 0.95,
+          "avgCostUsd": 0.211115,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.211115,
+          "savingsPct": 0
+        },
+        "gemini-2.5-flash": {
+          "effort": "high",
+          "expectedScore": 0.85,
+          "avgCostUsd": 0.011572,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.026739,
+          "savingsPct": 56.72
+        },
+        "gpt-5-mini": {
+          "effort": "max",
+          "expectedScore": 0.9,
+          "avgCostUsd": 0.020491,
+          "baselineEffort": "max",
+          "baselineCostUsd": 0.020491,
+          "savingsPct": 0
+        }
+      }
+    }
+  }
+}
