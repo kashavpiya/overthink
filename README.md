@@ -28,6 +28,19 @@ On a live 16-call sweep across classification, JSON extraction, code editing, an
 
 If your prompts don't need extra reasoning depth, you're paying for 249 thinking tokens where 0–73 produce the same answer.
 
+### OpenAI: `gpt-5.4-mini` (16 live calls)
+
+On the same 4-category suite, `gpt-5.4-mini` scored **100%** at every effort level — flagging a **77.9% Overthinking Tax** when left on `high`:
+
+| Effort | Avg Thinking Tokens | Quality | Avg Cost | Latency | Pareto |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| `none` | **0** | 100.0% | `$0.00013` | 805ms | ★ OPT |
+| `low` | **15** | 100.0% | `$0.00034` | 871ms | · |
+| `medium` | **22** | 100.0% | `$0.00041` | 1101ms | · |
+| `high` | **38** | 100.0% | `$0.00057` | 1099ms | · |
+
+*Note: `gpt-5.4-mini` used the fallback `gpt-5` reference pricing in `DEFAULT_PRICING_PER_1M` during this run.*
+
 ---
 
 ## Features
