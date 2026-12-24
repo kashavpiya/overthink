@@ -130,6 +130,15 @@ npm run build:examples
 
 PRs welcome for additional provider adapters, updated model pricing tables, and real-world Pareto sweep benchmarks.
 
+## Prior Art & Inspiration
+
+`overthink` is original, zero-dependency code written from scratch. It builds on the conversation started by earlier reasoning-effort benchmarking projects:
+
+- [`au-clan/ReasonBench`](https://github.com/au-clan/ReasonBench) — controlled multi-run LLM reasoning benchmark that helped highlight cost-vs-quality decoupling at higher reasoning effort.
+- [`aws-samples/sample-agent-cost-bench`](https://github.com/aws-samples/sample-agent-cost-bench) — cost, quality, and duration benchmarking for AI coding assistant CLIs.
+
+`overthink` focuses on a lighter-weight developer loop: a single zero-dependency command that measures your **Overthinking Tax**, renders a shareable SVG Pareto chart, and emits a drop-in routing config (`router.json` + `AGENTS.routing.md`).
+
 ## License
 
 MIT © 2026 [Kashav Piya](LICENSE)
