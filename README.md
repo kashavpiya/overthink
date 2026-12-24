@@ -41,6 +41,19 @@ On the same 4-category suite, `gpt-5.4-mini` scored **100%** at every effort lev
 
 *Note: `gpt-5.4-mini` used the fallback `gpt-5` reference pricing in `DEFAULT_PRICING_PER_1M` during this run.*
 
+### Anthropic: `claude-sonnet-4-6` (16 live calls)
+
+All four effort levels scored **100%** on the same 4-category suite, with `none` running **26% faster** than `high` with zero thinking overhead:
+
+| Effort | Avg Thinking Tokens | Quality | Latency | Pareto |
+| --- | ---: | ---: | ---: | :---: |
+| `none` | **0** | 100.0% | 808ms | ★ OPT |
+| `low` | **3** | 100.0% | 1115ms | · |
+| `medium` | **7** | 100.0% | 1132ms | · |
+| `high` | **6** | 100.0% | 1095ms | · |
+
+*All three providers (Gemini, OpenAI, and Anthropic) are live-verified end-to-end.*
+
 ---
 
 ## Features
