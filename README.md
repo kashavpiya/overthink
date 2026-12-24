@@ -158,8 +158,9 @@ PRs welcome for additional provider adapters, updated model pricing tables, and 
 
 ## Prior Art & Inspiration
 
-`overthink` is original, zero-dependency code written from scratch. It builds on the conversation started by earlier reasoning-effort benchmarking projects:
+`overthink` is original, zero-dependency code written from scratch. It pairs with my related research work and builds on the conversation started by earlier reasoning-effort benchmarking projects:
 
+- [`kashavpiya/clarity-reasoning-effort`](https://github.com/kashavpiya/clarity-reasoning-effort) — companion paper code and data for *"Overthinking Hurts Most When Humans Disagree"*, studying reasoning effort vs. annotator agreement in subjective LLM classification.
 - [`au-clan/ReasonBench`](https://github.com/au-clan/ReasonBench) — controlled multi-run LLM reasoning benchmark that helped highlight cost-vs-quality decoupling at higher reasoning effort.
 - [`aws-samples/sample-agent-cost-bench`](https://github.com/aws-samples/sample-agent-cost-bench) — cost, quality, and duration benchmarking for AI coding assistant CLIs.
 
