@@ -1,11 +1,11 @@
 {
   "name": "overthink-meter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Measure your Overthinking Tax — Reasoning-Effort Pareto Meter & Router Config Generator for OpenAI, Anthropic, and Gemini. Zero dependencies.",
   "type": "module",
   "bin": {
-    "overthink-meter": "./bin/overthink.mjs",
-    "overthink": "./bin/overthink.mjs"
+    "overthink-meter": "bin/overthink.mjs",
+    "overthink": "bin/overthink.mjs"
   },
   "exports": {
     ".": "./src/pareto.mjs",
